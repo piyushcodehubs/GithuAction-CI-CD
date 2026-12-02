@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Buy {{ product.name }}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="card order">
+        <img src="{% static product.image %}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p>Price: ₹{{ product.price }} / {{ product.unit }}</p>
+        <p>Date: {{ date|date:"d M Y" }}</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="buy-btn">Place Order</button>
+        </form>
+
+        <p><a href="{% url 'home' %}">Back to Home</a></p>
+    </div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Order Placed!</h1>
+    <p>Product: {{ order.product.name }}</p>
+    <p>Price: ₹{{ order.product.price }} / {{ order.product.unit }}</p>
+    <p>Quantity: {{ order.quantity }}</p>
+    <p><strong>Total: ₹{{ order.total }}</strong></p>
+    <p>Date: {{ order.date|date:"d M Y, h:i A" }}</p>
+    <a href="{% url 'home' %}">Back to Home</a>
+{% endblock %}

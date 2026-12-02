@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% load static %} {% block title %}Home | Grocery
+Store{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}" />
+{% endblock %} {% block content %}
+<section class="banner">
+  <h1>Fresh Groceries for Your Home</h1>
+  <p>Fruits, vegetables and daily essentials at good prices.</p>
+</section>
+
+<h2 class="heading">Popular Products</h2>
+
+<div class="products">
+    {% for product in products %}
+        <div class="card">
+            <img src="{% static product.image %}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <p>₹{{ product.price }} / {{ product.unit }}</p>
+            <a class="buy-btn" href="{% url 'buy' product.id %}">Buy Now</a>
+        </div>
+    {% empty %}
+        <p>No products yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
