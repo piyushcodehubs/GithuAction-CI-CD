@@ -33,4 +33,5 @@ jobs:
         run: python manage.py test
 
       - name: Docker build image
-        run: docker build -t django-app . 
+        if: runner.os =='Linux'
+        run: docker build -t django-app .
